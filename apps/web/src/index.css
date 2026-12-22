@@ -30,6 +30,13 @@ body {
   margin: 0;
 }
 
+@media (max-width: 320px) {
+  html,
+  body {
+    min-width: 0;
+  }
+}
+
 button,
 a {
   font: inherit;

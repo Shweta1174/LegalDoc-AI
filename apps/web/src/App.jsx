@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import './App.css'
+import AuthPages from './AuthPages.jsx'
+import Dashboard from './Dashboard.jsx'
 
 const features = [
   {
@@ -121,7 +124,7 @@ function FeatureIcon({ name }) {
   )
 }
 
-function Header() {
+function Header({ onNavigate }) {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -129,7 +132,17 @@ function Header() {
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#features">Platform</a>
           <a href="#how-it-works">How it works</a>
-          <a href="#about">About</a>
+          <a className="nav-about" href="#about">About</a>
+          <a
+            className="nav-auth-link"
+            href="/login"
+            onClick={(event) => {
+              event.preventDefault()
+              onNavigate('/login')
+            }}
+          >
+            Sign in
+          </a>
         </nav>
         <a className="header-link" href="#how-it-works">
           Explore the concept <ArrowIcon diagonal />
@@ -271,9 +284,46 @@ function StepCard({ step }) {
 }
 
 function App() {
+  const [pathname, setPathname] = useState(window.location.pathname)
+
+  useEffect(() => {
+    const updatePathname = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', updatePathname)
+    return () => window.removeEventListener('popstate', updatePathname)
+  }, [])
+
+  const navigate = (path) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path)
+    }
+    setPathname(path)
+    window.scrollTo(0, 0)
+  }
+
+  const authPage = {
+    '/login': 'login',
+    '/register': 'register',
+    '/forgot-password': 'forgot-password',
+  }[pathname]
+
+  const dashboardView = {
+    '/dashboard': 'overview',
+    '/dashboard/documents': 'documents',
+    '/dashboard/assistant': 'assistant',
+    '/dashboard/settings': 'settings',
+  }[pathname]
+
+  if (authPage) {
+    return <AuthPages page={authPage} onNavigate={navigate} />
+  }
+
+  if (dashboardView) {
+    return <Dashboard view={dashboardView} onNavigate={navigate} />
+  }
+
   return (
     <div id="top" className="site-shell">
-      <Header />
+      <Header onNavigate={navigate} />
       <main>
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -296,6 +346,16 @@ function App() {
               </a>
               <a className="text-link" href="#how-it-works">
                 See how it works
+              </a>
+              <a
+                className="text-link"
+                href="/register"
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate('/register')
+                }}
+              >
+                Create an account
               </a>
             </div>
             <div className="hero-note">

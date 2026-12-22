@@ -81,9 +81,15 @@
 }
 
 .main-nav a:hover,
+.main-nav .nav-auth-link:hover,
 .header-link:hover,
 .footer-links a:hover {
   color: var(--gold);
+}
+
+.main-nav .nav-auth-link {
+  color: var(--navy);
+  font-weight: 650;
 }
 
 .header-link {
@@ -1056,7 +1062,11 @@ a:hover .arrow-icon-diagonal {
   }
 
   .main-nav {
-    gap: 15px;
+    gap: 12px;
+  }
+
+  .main-nav .nav-about {
+    display: none;
   }
 
   .main-nav a {
