@@ -1,5 +1,3 @@
-import { env } from '../config/env.js'
-
 export function notFoundHandler(request, _response, next) {
   const error = new Error(
     `Route ${request.method} ${request.originalUrl} was not found.`,
@@ -17,12 +15,10 @@ export function errorHandler(error, _request, response, next) {
   const statusCode =
     Number.isInteger(status) && status >= 400 && status <= 599 ? status : 500
 
-  if (statusCode >= 500) {
-    console.error(error)
-  }
+  if (statusCode >= 500) console.error('Unhandled API error.')
 
   const message =
-    statusCode >= 500 && env.NODE_ENV === 'production'
+    statusCode >= 500
       ? 'Internal server error.'
       : error.message || 'Request failed.'
 

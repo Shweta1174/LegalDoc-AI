@@ -3,6 +3,7 @@ import { once } from 'node:events'
 import { test } from 'node:test'
 
 process.env.DATABASE_URL ??= 'postgresql://test:test@localhost:5432/test'
+process.env.AUTH_ACCESS_TOKEN_SECRET ??= Buffer.alloc(32, 7).toString('base64url')
 
 const [{ default: app }, { pool }] = await Promise.all([
   import('../app.js'),

@@ -18,8 +18,8 @@ router.get('/health/db', async (_request, response) => {
       status: 'connected',
       service: 'database',
     })
-  } catch (error) {
-    console.error('Database health check failed:', error)
+  } catch {
+    console.error('Database health check failed.')
     response.status(503).json({
       status: 'unavailable',
       service: 'database',
